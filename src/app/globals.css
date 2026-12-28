@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-950: var(--brand-950);
+  --color-brand-700: var(--brand-700);
+  --color-brand-500: var(--brand-500);
+  --color-brand-300: var(--brand-300);
+  --color-brand-100: var(--brand-100);
+}
+
+:root {
+  --brand-950: #03045E;
+  --brand-700: #0077B6;
+  --brand-500: #00B4D8;
+  --brand-300: #90E0EF;
+  --brand-100: #CAF0F8;
+  color-scheme: light;
+}
+
+body {
+  background-color: #f8fcfe;
+  color: var(--brand-950);
+  overflow-x: hidden;
+}
+
+/* Strong accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--brand-700);
+  outline-offset: 2px;
+}
+
+/* Crisp tabular numbers + slashed zeros for fees & grades */
+.tabular-code {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
