@@ -28,7 +28,7 @@ export function TeacherRegisterForm({ classes }: { classes: Option[] }) {
     const payload = Object.fromEntries(formData.entries());
 
     try {
-      const res = await fetch("/api/admin/teachers/register", {
+      const res = await fetch("/api/admin/teacher", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

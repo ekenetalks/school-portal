@@ -34,7 +34,7 @@ export function RegisterForm({
     const payload = Object.fromEntries(formData.entries());
 
     try {
-      const res = await fetch("/api/admin/students/register", {
+      const res = await fetch("/api/admin/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

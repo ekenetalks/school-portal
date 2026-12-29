@@ -81,6 +81,17 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+
+  experimental: {
+    serverActions: {
+      allowedOrigins: [
+        "super-spork-pjp7w6wgg6r5h6p65-3000.app.github.dev",
+        "*.app.github.dev",
+        "localhost:3000",
+      ],
+    },
+  },
+    
   // Hide the X-Powered-By: Next.js header
   poweredByHeader: false,
 
@@ -129,5 +140,9 @@ const nextConfig: NextConfig = {
     ];
   },
 };
+
+
+
+
 
 export default nextConfig;
