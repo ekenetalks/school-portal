@@ -1,7 +1,6 @@
 import { requireRole } from "@/lib/dal";
 import { createClient } from "@/lib/supabase/server";
 import { RegisterForm } from "./register-form";
-import { registerStudentAction } from "./actions";
 
 
 export default async function AdminRegisterStudentPage() {

@@ -49,8 +49,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: brandPalette["--brand-950"] as string,
+  themeColor: (brandPalette as Record<string, string>)["--brand-950"],
 };
+
 
 export default function RootLayout({
   children,
