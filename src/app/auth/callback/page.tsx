@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-export default function AuthCallbackPage() {
+function AuthCallbackContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +52,6 @@ export default function AuthCallbackPage() {
           }
           return;
         }
-
       }
 
       // 3. Fallback: check if session is already active
@@ -82,5 +81,25 @@ export default function AuthCallbackPage() {
     <div className="flex min-h-screen items-center justify-center p-6">
       <p className="text-sm text-gray-600">Signing you in...</p>
     </div>
+  );
+}
+
+function AuthFallback() {
+  return (
+    <main className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-[var(--brand-100)] via-[#f8fcfe] to-white px-4 py-10">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--brand-300)]/60 bg-white p-8 text-center shadow-sm">
+        <p className="text-sm text-[var(--brand-700)]">
+          Checking verification status...
+        </p>
+      </div>
+    </main>
+  );
+}
+
+export default function AuthCallbackPage() {
+  return (
+    <Suspense fallback={<AuthFallback />}>
+      <AuthCallbackContent />
+    </Suspense>
   );
 }
