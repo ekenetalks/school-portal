@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Lock, Mail, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -14,7 +14,7 @@ function getSafeNextPath(raw: string | null): string {
   return "/portal";
 }
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = getSafeNextPath(searchParams.get("next"));
@@ -159,5 +159,23 @@ export default function LoginPage() {
         </p>
       </section>
     </main>
+  );
+}
+
+function LoginFallback() {
+  return (
+    <main className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-[var(--brand-100)] via-[#f8fcfe] to-white px-4 py-10">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--brand-300)]/60 bg-white p-8 text-center shadow-sm">
+        <p className="text-sm text-[var(--brand-700)]">Loading sign-in...</p>
+      </div>
+    </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<LoginFallback />}>
+      <LoginForm />
+    </Suspense>
   );
 }
